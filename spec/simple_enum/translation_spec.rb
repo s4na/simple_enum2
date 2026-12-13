@@ -61,6 +61,13 @@ describe SimpleEnum::Translation do
       end
     end
 
+    it 'can reuse frozen translation options across keys' do
+      options = { default: 'Unknown' }.freeze
+
+      expect(subject.human_enum_name(:gender, :male, options)).to eq 'Unknown'
+      expect(subject.human_enum_name(:gender, :female, options)).to eq 'Unknown'
+    end
+
     context 'falls back to titleize' do
       it 'translates using .titleize if no translations found' do
         expect(subject.human_enum_name(:gender, :female)).to eq 'Female'

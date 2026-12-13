@@ -33,8 +33,9 @@ module SimpleEnum
       # Wrap method chain to create mongoid field and additional
       # column options
       def as_enum(name, values, options = {})
+        options = options.dup
         field_options = options.delete(:field)
-        enum = super
+        enum = super(name, values, options)
         accessor = send("#{name.to_s.pluralize}_accessor")
 
         unless field_options === false

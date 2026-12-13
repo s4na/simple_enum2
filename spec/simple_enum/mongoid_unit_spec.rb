@@ -39,6 +39,17 @@ describe SimpleEnum::Mongoid do
       expect(klass.fields['gender_cd']).to be_nil
     end
 
+    it 'can reuse frozen field options across declarations' do
+      options = { field: false }.freeze
+      klass = build_mongoid_class do
+        as_enum :gender, %w{male female}, options
+        as_enum :role, %w{admin guest}, options
+      end
+
+      expect(klass.fields.keys).not_to include('gender_cd')
+      expect(klass.fields.keys).not_to include('role_cd')
+    end
+
     it 'uses SimpleEnum.field as default field options' do
       original = SimpleEnum.field
       SimpleEnum.field = { type: Integer }
